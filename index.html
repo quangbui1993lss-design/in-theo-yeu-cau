@@ -26,7 +26,7 @@ input[type=range]{width:100%;height:44px;accent-color:var(--hot)}input[type=chec
 label{display:block;font-weight:600;font-size:15px;margin:12px 0}
 .view{display:none}.view.on{display:block}
 #v1.on{display:grid;grid-template-columns:minmax(0,1fr)}
-.stage{background:var(--stage);color:#15131a;display:flex;flex-direction:column;height:min(44vh,460px);position:sticky;top:0;z-index:4}
+.stage{background:var(--stage);color:#15131a;display:flex;flex-direction:column;height:min(48svh,460px);position:sticky;top:0;z-index:4}
 .scene{flex:1;display:grid;place-items:center;perspective:1100px;overflow:hidden;min-height:0}
 .obj{position:relative;transform-style:preserve-3d;transition:transform .35s}.obj.drag{transition:none}
 .obj canvas{position:absolute;inset:0;width:100%;height:100%}
@@ -55,6 +55,12 @@ label{display:block;font-weight:600;font-size:15px;margin:12px 0}
 pre{white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:8px;font:15px/1.5 inherit}
 .set{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0 14px}
 .cb{display:flex;align-items:center;gap:10px;min-height:44px}
+textarea{width:100%;min-height:72px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);color:inherit;padding:8px 12px;font:inherit}
+.err{color:var(--bad);font-size:14px;font-weight:600;margin:6px 0}.buy .err{font-size:13px;margin:0}
+.item input{width:76px!important}.item .row{justify-content:end}
+@media(max-width:679px){header{padding:2px 12px}h1{position:absolute;clip-path:inset(50%);height:1px;overflow:hidden}nav{width:100%}nav a{flex:1;text-align:center;padding-inline:4px}
+.stage{flex-direction:row}.tools{flex-direction:column;flex-wrap:nowrap;padding:8px 10px 8px 0;width:104px}.tools button{padding:4px}.grid canvas{height:66px}
+#jobs .item,#cart .item{grid-template-columns:72px minmax(0,1fr)}#jobs .row,#cart .row{grid-column:1/-1;max-width:none!important;justify-content:start}}
 @media(min-width:680px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 #v1.on{grid-template-columns:minmax(0,1.1fr) minmax(320px,1fr)}.stage{height:calc(100vh - 66px);position:sticky;top:0}.buy{left:52.4%}}
 @media(prefers-reduced-motion:reduce){.obj{transition:none}}
@@ -65,20 +71,20 @@ pre{white-space:pre-wrap;background:var(--soft);padding:14px;border-radius:8px;f
  <div class="stage"><div class="scene" id="scene"><div class="obj" id="obj"></div></div>
   <div class="tools"><button id="mEdit" aria-pressed="true">Kéo chỉnh</button><button id="m3d" aria-pressed="false">Xoay 3D</button><button id="flip">Mặt sau</button><button id="undo">Hoàn tác</button></div></div>
  <div class="panel">
-  <div class="tabs" id="tabs"></div>
+  <p id="editing" class="note" hidden><b>Đang sửa một món trong giỏ.</b> <button id="noedit">Thôi sửa</button></p><div class="tabs" id="tabs"></div>
   <div class="tab" id="t-mon"><div class="grid" id="prods"></div><h3>Loại, kích thước</h3><div class="row" id="vars"></div><h3>Màu phôi</h3><div class="row" id="mats"></div></div>
   <div class="tab" id="t-mau"><div class="row" id="pals"></div><p class="note">Chọn bảng màu trước, rồi chọn hình.</p><div class="grid" id="tpls"></div></div>
   <div class="tab" id="t-chu"><label>Tên hoặc chữ chính<input id="text" maxlength="24" autocomplete="off"></label><label><span id="subL">Dòng phụ</span><input id="sub" maxlength="28" autocomplete="off"></label><h3>Kiểu chữ</h3><div class="row" id="fonts"></div><label>Cỡ chữ<input type="range" id="ts" min="5" max="45"></label><button id="center">Đưa chữ về chỗ chuẩn</button></div>
-  <div class="tab" id="t-anh"><label>Chọn ảnh từ máy<input type="file" id="file" accept="image/*" style="width:100%;padding:10px 0"></label><div id="imgc" hidden><div class="row" id="ishape"></div><label>Cỡ ảnh<input type="range" id="is" min="20" max="250"></label><button id="imgx">Bỏ ảnh</button></div><p class="note">Ảnh chỉ xử lý trên máy của khách. Hãy dùng ảnh mình chụp hoặc có quyền dùng.</p></div>
+  <div class="tab" id="t-anh"><label>Chọn ảnh từ máy<input type="file" id="file" accept="image/*" style="width:100%;padding:10px 0"></label><p id="imgErr" class="err" role="alert"></p><div id="imgc" hidden><div class="row" id="ishape"></div><label>Cỡ ảnh<input type="range" id="is" min="20" max="250"></label><button id="imgx">Bỏ ảnh</button></div><p class="note">Ảnh chỉ xử lý trên máy của khách. Hãy dùng ảnh mình chụp hoặc có quyền dùng.</p></div>
   <ul class="chk" id="chk"></ul>
  </div>
  <div class="buy"><div><strong id="price"></strong><span id="priceN"></span></div><input id="qty" type="number" min="1" max="500" value="1" aria-label="Số lượng"><button class="go" id="add">Thêm vào giỏ</button></div>
 </section>
 <section class="view" id="v2"><div class="wrap"><div class="two"><div><h2>Giỏ hàng</h2><div id="cart"></div><p id="combo" class="note"></p><div class="tot" id="total"></div><button id="pair">Làm món khác cùng mẫu</button></div>
-<div><h2>Thông tin nhận hàng</h2><form id="form"><label>Tên người nhận<input id="fn" required></label><label>Số điện thoại<input id="fp" type="tel" required></label><label>Địa chỉ<input id="fa" required></label><button class="go">Tạo đơn thử</button></form><div id="done" hidden><pre id="msg"></pre><button id="copy">Chép nội dung đơn</button><p class="note">Bản thử: đơn chưa được gửi đi đâu cả. Đơn đã hiện ở trang Xưởng in trên máy này.</p></div></div></div></div></section>
-<section class="view" id="v3"><div class="wrap"><h2>Bàn in của xưởng</h2><div class="two"><div><div class="bed"><canvas id="bed"></canvas></div><p class="note" id="bedN"></p></div>
-<div><h3 style="margin-top:0">Máy in của xưởng</h3><p class="note">Sửa theo máy thật. Món vượt khả năng máy sẽ tự khóa bên trang khách.</p><div class="set"><label>Khổ ngang (mm)<input type="number" id="s-w"></label><label>Khổ dọc (mm)<input type="number" id="s-h"></label><label>Vật cao tối đa (mm)<input type="number" id="s-z"></label><label>Chữ thấp nhất (mm)<input type="number" id="s-min" step="0.1"></label></div><label class="cb"><input type="checkbox" id="s-white">Có mực trắng</label><label class="cb"><input type="checkbox" id="s-rot">Có bộ xoay để in cốc</label><h3>Giá bán mỗi món (đồng)</h3><div class="set" id="prices"></div></div></div>
-<h3>Món cần in</h3><div id="jobs"></div><p class="note" id="dlN">File in là PNG 300 điểm/inch, đúng kích thước thật, nền trong. Lớp trắng là file riêng: chỗ đen là chỗ phun mực trắng.</p></div></section>
+<div><h2>Thông tin nhận hàng</h2><form id="form" novalidate><label>Tên người nhận<input id="fn" required></label><label>Số điện thoại<input id="fp" type="tel" required></label><label>Địa chỉ<input id="fa" required></label><label>Ghi chú cho xưởng (không bắt buộc)<textarea id="fg" maxlength="300"></textarea></label><label class="cb"><input type="checkbox" id="fc"> Tôi đã kiểm tra kỹ chữ, số và ảnh</label><p class="note">Phí giao hàng và cách trả tiền: xưởng sẽ báo khi xác nhận đơn.</p><p id="ferr" class="err" role="alert"></p><button class="go">Tạo đơn thử</button></form><div id="done" hidden><pre id="msg"></pre><button id="copy">Chép nội dung đơn</button><p class="note">Bản thử: đơn chưa được gửi đi đâu cả. Đơn đã hiện ở trang Xưởng in trên máy này.</p></div></div></div></div></section>
+<section class="view" id="v3"><div class="wrap"><h2>Bàn in của xưởng</h2><div class="two"><div><div class="bed"><canvas id="bed"></canvas></div><label>Lượt in<select id="bedSel"></select></label><p class="note" id="bedN"></p></div>
+<div><h3 style="margin-top:0">Máy in của xưởng</h3><p class="note">Sửa theo máy thật. Món vượt khả năng máy sẽ tự khóa bên trang khách.</p><div class="set"><label>Khổ ngang (mm)<input type="number" id="s-w"></label><label>Khổ dọc (mm)<input type="number" id="s-h"></label><label>Vật cao tối đa (mm)<input type="number" id="s-z"></label><label>Chữ thấp nhất (mm)<input type="number" id="s-min" step="0.1"></label><label>Tràn mép (mm)<input type="number" id="s-bleed" step="0.5" min="0" max="3"></label></div><label class="cb"><input type="checkbox" id="s-white">Có mực trắng</label><label class="cb"><input type="checkbox" id="s-rot">Có bộ xoay để in cốc</label><h3>Giá bán mỗi món (đồng)</h3><div class="set" id="prices"></div></div></div>
+<h3>Món cần in</h3><div id="jobs"></div><p class="note" id="dlN">File in là PNG 300 điểm/inch, đúng kích thước thật, nền trong. File màu có phần tràn ra ngoài mép phôi. Lớp trắng là file riêng cùng kích thước, dừng đúng mép phôi: chỗ đen là chỗ phun mực trắng.</p><button id="wipe">Xóa dữ liệu thử trên máy này</button></div></section>
 </main>
 <script>
 {
@@ -87,12 +93,12 @@ const CLR={n:'Trong suốt',c:'#e9f1f3',w:1},WHT={n:'Trắng',c:'#ffffff'},BLK={
 // m: tâm hình [x,y,cỡ]; t: chỗ chữ [x,y,bề ngang tối đa]
 const P={
  op:{n:'Ốp điện thoại',z:10,v:[{n:'iPhone 15 / 16',w:72,h:148,s:'ph',cam:'two'},{n:'iPhone 16 Pro Max',w:78,h:163,s:'ph',cam:'tri'},{n:'Galaxy S25',w:71,h:147,s:'ph',cam:'col'}],mats:[CLR,WHT,BLK],m:[.5,.5,.62],t:[.5,.8,.84]},
- the:{n:'Thẻ tên thú cưng',z:2,back:1,v:[{n:'Tròn 32 mm',w:32,h:32,s:'ci'},{n:'Xương 45 mm',w:45,h:30,s:'bo',m:[.5,.56,.5],t:[.5,.62,.66]},{n:'Tim 34 mm',w:34,h:32,s:'he',m:[.5,.45,.5],t:[.5,.5,.62]}],mats:[INOX,PINK,GOLD,BLK],m:[.5,.45,.5],t:[.5,.68,.66]},
+ the:{n:'Thẻ tên thú cưng',z:2,back:1,v:[{n:'Tròn 32 mm',w:32,h:32,s:'ci'},{n:'Xương 45 mm',w:45,h:30,s:'bo',m:[.5,.56,.5],t:[.5,.62,.66]},{n:'Tim 34 mm',w:34,h:32,s:'he',m:[.5,.45,.5],t:[.5,.56,.6]}],mats:[INOX,PINK,GOLD,BLK],m:[.5,.45,.5],t:[.5,.68,.66]},
  moc:{n:'Móc khóa mica',z:3,back:1,v:[{n:'Vuông 50 mm',w:50,h:50,s:'sq'},{n:'Tròn 50 mm',w:50,h:50,s:'ci',t:[.5,.72,.62]}],mats:[CLR,WHT],m:[.5,.45,.56],t:[.5,.8,.8]},
  lot:{n:'Lót ly',z:5,v:[{n:'Tròn 90 mm',w:90,h:90,s:'cx',m:[.5,.33,.5],t:[.5,.66,.54]},{n:'Vuông 90 mm',w:90,h:90,s:'rx'}],mats:[WOOD,WHT,BLK],m:[.5,.43,.6],t:[.5,.8,.82]},
  nha:{n:'Bảng số nhà',z:5,v:[{n:'200 × 120 mm',w:200,h:120,s:'pl'},{n:'300 × 150 mm',w:300,h:150,s:'pl'}],mats:[WHT,BLK,WOOD],m:[.22,.45,.6],t:[.62,.45,.58]},
  coc:{n:'Cốc sứ',z:85,rot:1,v:[{n:'Vùng in 80 × 85 mm',w:80,h:85,s:'rx'}],mats:[WHT,BLK],m:[.5,.36,.55],t:[.5,.74,.82]}};
-const PAL=[['#ff5c8a','#ffd6e2','#fff1a8','#ffffff'],['#1466d8','#8fd0ff','#ffe14d','#ffffff'],['#ffcf24','#ff7a1a','#ffffff','#2a1a05'],['#16764a','#a5dd8b','#fff3c4','#ffffff'],['#1c1a22','#e23c8c','#33c6de','#ffffff'],['#fbeee2','#e98a6a','#7fb3a8','#4a2a1e']];
+const PAL=[['#e0245e','#ffd6e2','#fff1a8','#ffffff'],['#1466d8','#8fd0ff','#ffe14d','#ffffff'],['#ffcf24','#ff7a1a','#ffffff','#2a1a05'],['#16764a','#a5dd8b','#fff3c4','#ffffff'],['#1c1a22','#e23c8c','#33c6de','#ffffff'],['#fbeee2','#e98a6a','#7fb3a8','#4a2a1e']];
 const FT=[['Be Vietnam Pro','800','Rõ ràng'],['Baloo 2','700','Tròn trịa'],['Pacifico','400','Mềm mại'],['Lobster','400','Bay bướm'],['Dancing Script','700','Viết tay'],['Anton','400','Cao đậm'],['Bungee','400','Khối to']];
 const circ=(c,x,y,r)=>{c.beginPath();c.arc(x,y,r,0,7);c.fill()},ell=(c,x,y,a,b,r=0)=>{c.beginPath();c.ellipse(x,y,a,b,r,0,7);c.fill()};
 const poly=(c,p)=>{c.beginPath();p.forEach(q=>c.lineTo(...q));c.closePath();c.fill()};
@@ -119,8 +125,8 @@ const T=[
 ['Trơn',()=>{}]];
 // ---- trạng thái
 let D={p:'op',v:0,mat:0,tpl:0,pal:0,clear:false,text:'Mít',sub:'Bé ngoan nhà mình',font:1,ts:22,tx:.5,ty:.8,img:null,ishape:'ci',is:60,ix:.5,iy:.45};
-let S={w:320,h:450,z:100,min:1.5,white:true,rot:false,price:{op:120000,the:60000,moc:45000,lot:50000,nha:220000,coc:110000}};
-let cart=[],orders=[],hist=[],back=false,mode='edit',rx=-8,ry=-24,dl=null,tab='mon';
+let S={w:320,h:450,z:100,min:1.5,bleed:1.5,white:true,rot:false,price:{op:120000,the:60000,moc:45000,lot:50000,nha:220000,coc:110000}};
+let cart=[],orders=[],hist=[],back=false,mode='edit',edit=-1,bare=false,curBed=0,rx=-8,ry=-24,dl=null,tab='mon';
 const vr=d=>({...P[d.p],...P[d.p].v[d.v],pn:P[d.p].n});
 const rr=(q,x,y,w,h,r)=>q.roundRect(x,y,w,h,r);
 function shape(d){const v=vr(d),W=v.w,H=v.h,q=new Path2D(),h=[],hole=(x,y,r)=>{const o=new Path2D();o.arc(x,y,r,0,7);h.push(o)};
@@ -131,18 +137,20 @@ function shape(d){const v=vr(d),W=v.w,H=v.h,q=new Path2D(),h=[],hole=(x,y,r)=>{c
  else{rr(q,0,0,W,H,v.s=='pl'?6:v.s=='sq'?7:5);if(v.s=='sq')hole(W/2,4.5,1.8);if(v.s=='pl')for(const x of[7,W-7])for(const y of[7,H-7])hole(x,y,2)}
  return{q,h,W,H}}
 const M=document.createElement('canvas').getContext('2d');
-function txt(d,isBack){const v=vr(d),mm=Math.min(v.w,v.h),f=FT[d.font],F=s=>`${f[1]} ${s}px "${f[0]}",sans-serif`,o=[];
- const fit=(t,sz,mx)=>{M.font=F(100);const w=M.measureText(t).width/100;return Math.min(sz,mx/Math.max(w,.01))};
- const lim=v.w*v.t[2];if(isBack){const s=fit(d.sub,mm*.2,lim);o.push({t:d.sub,s,x:v.w/2,y:v.h*.58})}
- else{const s=fit(d.text,mm*d.ts/100,lim);if(d.text)o.push({t:d.text,s,x:d.tx*v.w,y:d.ty*v.h});if(d.sub&&!v.back){const z=fit(d.sub,s*.42,lim);o.push({t:d.sub,s:z,x:d.tx*v.w,y:d.ty*v.h+s*.72})}}
- for(const e of o){M.font=F(100);e.w=M.measureText(e.t).width*e.s/100;e.f=F}return o}
+function txt(d,isBack){const v=vr(d),mm=Math.min(v.w,v.h),f=FT[d.font],F=s=>`${f[1]} ${s}px "${f[0]}",sans-serif`,o=[],lim=v.w*v.t[2];
+ const wd=t=>{M.font=F(100);return Math.max(M.measureText(t).width/100,.01)};
+ const fit=(t,sz)=>{t=t.trim();if(!t)return null;let b={s:Math.min(sz,lim/wd(t)),l:[t]};const w=t.split(/\s+/);if(b.s<sz*.7)for(let i=1;i<w.length;i++){const l=[w.slice(0,i).join(' '),w.slice(i).join(' ')],s=Math.min(sz*.72,lim/Math.max(wd(l[0]),wd(l[1])));if(s>b.s)b={s,l}}return b};
+ const put=(b,x,y)=>b.l.forEach((t,i)=>o.push({t,s:b.s,x,y:y+(i-(b.l.length-1)/2)*b.s*1.1,w:wd(t)*b.s,f:F}));
+ if(isBack){const b=fit(d.sub,mm*.2);if(b)put(b,v.w/2,v.h*.55)}
+ else{const a=fit(d.text,mm*d.ts/100);let x=d.tx*v.w,y=d.ty*v.h;if(a){if(a.l.length>1)y-=a.s*.45;put(a,x,y);y+=a.s*(.5+.55*(a.l.length-1))}
+  if(!v.back){const z=fit(d.sub,Math.max((a?a.s:mm*.16)*.42,S.min*1.5));if(z)put(z,x,y+z.s*.55*z.l.length)}}return o}
 function art(c,d,isBack){const v=vr(d),W=v.w,H=v.h,p=PAL[d.pal],mm=Math.min(W,H);c.save();
  if(!d.clear){c.fillStyle=p[0];c.fillRect(-4,-4,W+8,H+8)}
  if(!isBack){T[d.tpl][1](c,W,H,p,v.m[0]*W,v.m[1]*H,v.m[2]*mm);
  if(d.img){const im=d.img,b=ibox(d);c.save();c.beginPath();if(d.ishape=='ci')c.arc(b.x,b.y,b.w/2,0,7);else if(d.ishape=='sq')c.roundRect(b.x-b.w/2,b.y-b.w/2,b.w,b.w,b.w*.08);if(d.ishape!='full')c.clip();c.drawImage(im,b.x-b.iw/2,b.y-b.ih/2,b.iw,b.ih);c.restore()}}
  c.textAlign='center';c.textBaseline='middle';c.lineJoin='round';
  for(const e of txt(d,isBack)){c.font=e.f(e.s);c.strokeStyle=p[0];c.lineWidth=e.s*.2;c.strokeText(e.t,e.x,e.y);c.fillStyle=p[3];c.fillText(e.t,e.x,e.y)}c.restore()}
-function ibox(d){const v=vr(d),mm=Math.min(v.w,v.h),r=d.img.width/d.img.height;let w,iw,ih;if(d.ishape=='full'){const k=Math.max(v.w/d.img.width,v.h/d.img.height)*d.is/60;iw=d.img.width*k;ih=d.img.height*k;w=Math.min(iw,ih)}else{w=mm*d.is/100;iw=r>1?w*r:w;ih=r>1?w:w/r}return{x:d.ix*v.w,y:d.iy*v.h,w,iw,ih}}
+function ibox(d){const v=vr(d),mm=Math.min(v.w,v.h),r=d.img.width/d.img.height;let w,iw,ih;if(d.ishape=='full'){const k=Math.max((v.w+6)/d.img.width,(v.h+6)/d.img.height)*d.is/60;iw=d.img.width*k;ih=d.img.height*k;w=Math.min(iw,ih)}else{w=mm*d.is/100;iw=r>1?w*r:w;ih=r>1?w:w/r}return{x:d.ix*v.w,y:d.iy*v.h,w,iw,ih}}
 function render(cv,d,k,isBack){const g=shape(d),mat=P[d.p].mats[d.mat]||P[d.p].mats[0];cv.width=Math.max(1,Math.round(g.W*k));cv.height=Math.max(1,Math.round(g.H*k));const c=cv.getContext('2d');c.scale(cv.width/g.W,cv.height/g.H);c.save();c.clip(g.q);c.fillStyle=mat.c;c.fillRect(0,0,g.W,g.H);art(c,d,isBack);
  const l=c.createLinearGradient(0,0,g.W,g.H);l.addColorStop(0,'rgba(255,255,255,.28)');l.addColorStop(.35,'rgba(255,255,255,0)');l.addColorStop(1,'rgba(0,0,0,.14)');c.fillStyle=l;c.fillRect(0,0,g.W,g.H);c.restore();
  c.globalCompositeOperation='destination-out';c.fillStyle='#000';g.h.forEach(h=>c.fill(h));c.globalCompositeOperation='source-over';return cv}
@@ -151,11 +159,11 @@ function edge(cv,d,k,i){const g=shape(d),mat=P[d.p].mats[d.mat]||P[d.p].mats[0];
 function fits(d){const v=vr(d);if(v.rot&&!S.rot)return'Máy cần bộ xoay để in cốc';if(!((v.w<=S.w&&v.h<=S.h)||(v.h<=S.w&&v.w<=S.h)))return`Lớn hơn khổ in ${S.w} × ${S.h} mm`;if(v.z>S.z)return`Phôi cao ${v.z} mm, máy chỉ nhận ${S.z} mm`;return''}
 function checks(d){const v=vr(d),o=[],mat=v.mats[d.mat]||v.mats[0],e=fits(d);o.push(e?['bad',e]:['ok',`Vừa khổ in: ${v.w} × ${v.h} mm, dày ${v.z} mm`]);
  if(mat.w)o.push(S.white?['ok',`Phôi ${mat.n.toLowerCase()}: lót mực trắng trước khi in màu`]:['bad',`Phôi ${mat.n.toLowerCase()} cần mực trắng, máy chưa có`]);
- const ts=[...txt(d),...(v.back?txt(d,1):[])].filter(x=>x.t),lo=ts.length?Math.min(...ts.map(x=>x.s*.7)):99;if(ts.length)o.push(lo<S.min?['bad',`Chữ chỉ cao ${lo.toFixed(1)} mm, cần từ ${S.min} mm`]:['ok',`Chữ nhỏ nhất cao ${lo.toFixed(1)} mm`]);
- const g=shape(d),ctx=M;let out=false;ctx.setTransform(1,0,0,1,0,0);for(const x of txt(d))for(let i=0;i<=8;i++)for(const s of[-1,1]){const a=x.x-x.w/2+x.w*i/8,b=x.y+s*x.s*.36;if(!ctx.isPointInPath(g.q,a,b)||g.h.some(h=>ctx.isPointInPath(h,a,b)))out=true}
- if(out)o.push(['bad','Chữ chạm mép hoặc chạm lỗ khoét']);
+ const ts=[...txt(d),...(v.back?txt(d,1):[])].filter(x=>x.t),lo=ts.length?Math.min(...ts.map(x=>x.s*.7)):99;if(ts.length)o.push(+lo.toFixed(1)<S.min?['bad',`Chữ chỉ cao ${lo.toFixed(1)} mm, cần từ ${S.min} mm. Hãy viết ngắn lại`]:['ok',`Chữ nhỏ nhất cao ${lo.toFixed(1)} mm`]);
+ const g=shape(d),ctx=M;ctx.setTransform(1,0,0,1,0,0);for(const sd of v.back?[0,1]:[0]){let out=false;for(const x of txt(d,sd))for(let i=0;i<=8;i++)for(const s of[-1,1]){const a=x.x-x.w/2+x.w*i/8,b=x.y+s*x.s*.36;if(!ctx.isPointInPath(g.q,a,b)||g.h.some(h=>ctx.isPointInPath(h,a,b)))out=true}
+ if(out)o.push(['bad',`Chữ${sd?' mặt sau':''} chạm mép hoặc chạm lỗ khoét`])}
  if(d.img){const q=Math.round(d.img.width/(ibox(d).iw/25.4));o.push(q<120?['warn',`Ảnh mờ khi in (${q} điểm/inch), nên đổi ảnh lớn hơn`]:['ok',`Ảnh đủ nét: ${q} điểm/inch`])}return o}
-const price=(d,q)=>S.price[d.p]*(q>=20?.8:q>=5?.9:1);
+const disc=q=>q>=20?.8:q>=5?.9:1,price=(d,q)=>S.price[d.p]*disc(q),unit=c=>c.base*disc(c.q),num=v=>Math.max(1,Math.min(500,Math.floor(+v)||1)),badOf=d=>checks(d).filter(c=>c[0]=='bad').map(c=>c[1]);
 // ---- giao diện khách
 const obj=$('obj');obj.innerHTML='<canvas id="rear"></canvas>'+'<canvas class="e"></canvas>'.repeat(7)+'<canvas id="front" aria-label="Xem trước sản phẩm"></canvas>';
 const front=$('front'),rear=$('rear'),E=[...obj.querySelectorAll('.e')];let K=1;
@@ -167,8 +175,8 @@ function draw(){const v=vr(D),mat=v.mats[D.mat]||v.mats[0];paint();
  $('flip').hidden=!v.back;$('flip').setAttribute('aria-pressed',back);$('subL').textContent=v.back?'Mặt sau (số điện thoại)':'Dòng phụ';$('undo').disabled=!hist.length;
  for(const[i,k]of[['text','text'],['sub','sub'],['ts','ts'],['is','is']])if(document.activeElement!==$(i)||$(i).type=='range')$(i).value=D[k];$('imgc').hidden=!D.img;
  const C=checks(D);$('chk').innerHTML=C.map(c=>`<li class="${c[0]}"><b>${{ok:'Đạt',bad:'Chưa in được',warn:'Lưu ý'}[c[0]]}</b> ${esc(c[1])}</li>`).join('');
- const q=Math.max(1,+$('qty').value||1),pr=price(D,q);$('price').textContent=vnd(pr*q);$('priceN').textContent=q>=5?`${vnd(pr)}/món, đã giảm ${q>=20?20:10}%`:'Giá mẫu. Từ 5 món giảm 10%';$('add').disabled=C.some(c=>c[0]=='bad');
- $('mEdit').setAttribute('aria-pressed',mode=='edit');$('m3d').setAttribute('aria-pressed',mode=='3d');lists()}
+ const q=num($('qty').value),old=cart[edit],pr=(old&&old.d.p==D.p?old.base:S.price[D.p])*disc(q),why=C.find(c=>c[0]=='bad');$('price').textContent=vnd(pr*q);$('priceN').textContent=q>=5?`${vnd(pr)}/món, đã giảm ${q>=20?20:10}%`:'Giá mẫu. Từ 5 món giảm 10%';$('priceN').className=why?'err':'';if(why)$('priceN').textContent=why[1];$('editing').hidden=!old;$('add').textContent=bare?'Không có chữ, vẫn thêm':old?'Cập nhật giỏ':'Thêm vào giỏ';$('add').disabled=C.some(c=>c[0]=='bad');
+ $('mEdit').setAttribute('aria-pressed',mode=='edit');$('m3d').setAttribute('aria-pressed',mode=='3d');lists();persist()}
 let sig='';
 function lists(){const{img,text,sub,tx,ty,ts,is,ix,iy,...z}=D,n=JSON.stringify([z,S,tab]);if(n==sig)return;sig=n;const v=vr(D);
  $('tabs').innerHTML=[['mon','Món'],['mau','Mẫu'],['chu','Chữ'],['anh','Ảnh']].map(t=>`<button data-tab="${t[0]}" aria-pressed="${t[0]==tab}">${t[1]}</button>`).join('');document.querySelectorAll('.tab').forEach(e=>e.classList.toggle('on',e.id=='t-'+tab));
@@ -182,18 +190,19 @@ function lists(){const{img,text,sub,tx,ty,ts,is,ix,iy,...z}=D,n=JSON.stringify([
  $('ishape').innerHTML=[['ci','Tròn'],['sq','Vuông'],['full','Phủ kín']].map(t=>`<button data-ishape="${t[0]}" aria-pressed="${t[0]==D.ishape}">${t[1]}</button>`).join('')}
 function sw(d,p,v){v??=Math.max(0,P[p].v.findIndex((_,i)=>!fits({...d,p,v:i})));const n={...d,p,v,mat:p==d.p?d.mat:0},t=vr(n).t;n.tx=t[0];n.ty=t[1];return n}
 let lastK='',lastT=0;function push(k){const n=Date.now();if(k&&k==lastK&&n-lastT<900){lastT=n;return}lastK=k;lastT=n;hist.push({...D});if(hist.length>60)hist.shift()}
-const set=(o,k)=>{push(k);Object.assign(D,o);draw();fontLoad()};
+const set=(o,k)=>{bare=false;push(k);Object.assign(D,o);draw();fontLoad()};
 let fT;function fontLoad(){clearTimeout(fT);fT=setTimeout(()=>{const f=FT[D.font];document.fonts?.load(`${f[1]} 20px "${f[0]}"`,D.text+D.sub+'aă').then(()=>{sig='';draw()}).catch(()=>{})},120)}
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset;
  if(a.tab){tab=a.tab;draw()}if(a.p){back=false;push();D=sw(D,a.p);draw()}if(a.v){push();D=sw(D,D.p,+a.v);draw()}
  for(const k of['mat','font','tpl'])if(k in a)set({[k]:+a[k]});if(a.pal)set({pal:+a.pal,clear:false});if('clear'in a)set({clear:!D.clear});if(a.ishape)set({ishape:a.ishape});
- if(a.del){cart.splice(+a.del,1);shop()}if(a.file)save(...a.file.split(','))});
+ if(a.del){cart.splice(+a.del,1);edit=-1;shop()}if(a.edit){edit=+a.edit;D={...cart[edit].d};$('qty').value=cart[edit].q;hist=[];back=false;bare=false;tab='chu';sig='';location.hash='thiet-ke'}if(a.file)save(...a.file.split(','))});
 $('text').oninput=e=>{back=false;set({text:e.target.value},'text')};$('sub').oninput=e=>{back=!!vr(D).back;set({sub:e.target.value},'sub')};
-$('ts').oninput=e=>set({ts:+e.target.value},'ts');$('is').oninput=e=>set({is:+e.target.value},'is');$('qty').oninput=draw;
+$('ts').oninput=e=>set({ts:+e.target.value},'ts');$('is').oninput=e=>set({is:+e.target.value},'is');$('qty').oninput=draw;$('qty').onchange=e=>{e.target.value=num(e.target.value);draw()};$('noedit').onclick=()=>{edit=-1;$('qty').value=1;draw()};
 $('center').onclick=()=>{const t=vr(D).t;set({tx:t[0],ty:t[1]})};$('imgx').onclick=()=>{$('file').value='';set({img:null})};
 $('undo').onclick=()=>{if(hist.length){D=hist.pop();lastK='';sig='';draw()}};$('flip').onclick=()=>{back=!back;draw()};
 $('mEdit').onclick=()=>{mode='edit';back=false;draw()};$('m3d').onclick=()=>{mode='3d';draw()};
-$('file').onchange=e=>{const f=e.target.files[0];if(!f)return;const im=new Image();im.onload=()=>set({img:im});im.onerror=()=>{const l=$('chk');l.insertAdjacentHTML('afterbegin','<li class="bad"><b>Lỗi</b> Không đọc được ảnh này, hãy dùng JPG hoặc PNG</li>')};im.src=URL.createObjectURL(f)};
+const pic=src=>new Promise((y,n)=>{const i=new Image();i.onload=()=>y(i);i.onerror=n;i.src=src});
+$('file').onchange=async e=>{const f=e.target.files[0];if(!f)return;$('imgErr').textContent='';const u=URL.createObjectURL(f);try{const i=await pic(u),k=Math.min(1,2200/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*k);c.height=Math.round(i.height*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);set({img:await pic(/png|webp|gif|svg/.test(f.type)?c.toDataURL('image/png'):c.toDataURL('image/jpeg',.9))})}catch{$('imgErr').textContent='Không đọc được ảnh này. Hãy chọn ảnh JPG hoặc PNG khác.';e.target.value=''}finally{URL.revokeObjectURL(u)}};
 let g=null;$('scene').onpointerdown=e=>{if(mode=='edit'&&(e.target!=front||back))return;const v=vr(D);g={x:e.clientX,y:e.clientY,rx,ry};
  if(mode=='edit'){const r=front.getBoundingClientRect(),x=(e.clientX-r.left)/K,y=(e.clientY-r.top)/K,hit=txt(D).some(t=>Math.abs(x-t.x)<t.w/2+2&&Math.abs(y-t.y)<t.s*.7+1);g.k=D.img&&!hit?'i':'t';g.a=D[g.k+'x'];g.b=D[g.k+'y'];g.w=v.w*K;g.h=v.h*K;push()}
  e.currentTarget.setPointerCapture(e.pointerId);obj.classList.add('drag')};
@@ -201,38 +210,51 @@ $('scene').onpointermove=e=>{if(!g)return;const dx=e.clientX-g.x,dy=e.clientY-g.
 $('scene').onpointerup=$('scene').onpointercancel=()=>{g=null;obj.classList.remove('drag')};
 $('scene').style.touchAction='pan-y';
 const line=c=>`${vr(c.d).pn}, ${vr(c.d).n}, phôi ${(vr(c.d).mats[c.d.mat]).n.toLowerCase()}`;
-$('add').onclick=()=>{cart.push({d:{...D},q:Math.max(1,Math.min(500,Math.floor(+$('qty').value)||1))});shop();$('done').hidden=true;$('form').hidden=false;location.hash='gio-hang'};
-$('pair').onclick=()=>{const d=cart.at(-1)?.d||D,to=d.p=='the'?'op':'the';push();D=sw(d,to);if(to=='the')D={...D,sub:/\d{6}/.test(d.sub)?d.sub:'0900 000 000'};tab='chu';back=false;sig='';location.hash='thiet-ke'};
-function sum(c){const s=c.reduce((a,x)=>a+price(x.d,x.q)*x.q,0),k=['op','the'].every(p=>c.some(x=>x.d.p==p));return{s,k,t:k?s*.9:s}}
-function shop(){$('cnt').textContent=cart.reduce((a,c)=>a+c.q,0);$('cart').innerHTML=cart.map((c,i)=>`<div class="item"><canvas></canvas><div><b>${esc(c.d.text||'Không chữ')}</b><br>${esc(line(c))}<br>${c.q} × ${vnd(price(c.d,c.q))}</div><button data-del="${i}">Xóa</button></div>`).join('')||'<p>Giỏ đang trống. Quay lại Thiết kế để làm món đầu tiên.</p>';
+$('add').onclick=()=>{if(!D.text.trim()&&!bare){bare=true;draw();return}const q=num($('qty').value),old=cart[edit],c={d:{...D},q,base:old&&old.d.p==D.p?old.base:S.price[D.p]};if(old)cart[edit]=c;else cart.push(c);edit=-1;bare=false;$('qty').value=1;shop();$('done').hidden=true;$('form').hidden=false;location.hash='gio-hang'};
+$('cart').onchange=e=>{const i=e.target.dataset.q;if(i!=null){cart[i].q=num(e.target.value);shop()}};
+$('pair').onclick=()=>{edit=-1;const d=cart.at(-1)?.d||D,to=d.p=='the'?'op':'the';push();D=sw(d,to);if(to=='the')D={...D,sub:/\d{6}/.test(d.sub)?d.sub:'0900 000 000'};tab='chu';back=false;sig='';location.hash='thiet-ke'};
+function sum(c){const s=c.reduce((a,x)=>a+unit(x)*x.q,0),k=['op','the'].every(p=>c.some(x=>x.d.p==p));return{s,k,t:k?s*.9:s}}
+function shop(){$('cnt').textContent=cart.reduce((a,c)=>a+c.q,0);$('cart').innerHTML=cart.map((c,i)=>`<div class="item"><canvas></canvas><div><b>${esc(c.d.text||'Không chữ')}</b><br>${esc(line(c))}<br>${vnd(unit(c))}/món${badOf(c.d).map(b=>`<div class="err">Chưa in được: ${esc(b)}</div>`).join('')}</div><div class="row"><input type="number" min="1" max="500" value="${c.q}" data-q="${i}" aria-label="Số lượng"><button data-edit="${i}">Sửa</button><button data-del="${i}">Xóa</button></div></div>`).join('')||'<p>Giỏ đang trống. Quay lại Thiết kế để làm món đầu tiên.</p>';
  [...$('cart').querySelectorAll('canvas')].forEach((c,i)=>render(c,cart[i].d,170/vr(cart[i].d).h));const t=sum(cart);$('total').textContent=cart.length?vnd(t.t):'';$('combo').textContent=!cart.length?'':t.k?'Đã giảm 10% vì mua bộ đôi ốp và thẻ thú cưng.':'Mua cả ốp và thẻ thú cưng thì giảm thêm 10%.';$('pair').hidden=!cart.length;
- const l=cart.at(-1)?.d.p;$('pair').textContent=l=='the'?'Làm ốp điện thoại cùng mẫu':'Làm thẻ thú cưng cùng mẫu';$('form').querySelector('button').disabled=!cart.length}
-$('form').onsubmit=e=>{e.preventDefault();if(!cart.length)return;const id='IN'+String(orders.length+1).padStart(3,'0'),t=sum(cart);$('msg').textContent=`Đơn ${id}\n${$('fn').value}, ${$('fp').value}\n${$('fa').value}\n\n`+cart.map(c=>`${c.q} × ${line(c)}: "${c.d.text}"${c.d.sub?' / "'+c.d.sub+'"':''}`).join('\n')+`\n\nTổng: ${vnd(t.t)}`;orders.push({id,items:cart});cart=[];shop();e.target.reset();$('form').hidden=true;$('done').hidden=false};
+ const l=cart.at(-1)?.d.p;$('pair').textContent=l=='the'?'Làm ốp điện thoại cùng mẫu':'Làm thẻ thú cưng cùng mẫu';$('form').querySelector('button').disabled=!cart.length||cart.some(c=>badOf(c.d).length);persist()}
+$('form').onsubmit=e=>{e.preventDefault();if(!cart.length)return;const v=i=>$(i).value.trim(),ph=v('fp').replace(/[\s.()-]/g,'');
+ const er=v('fn').length<2?['fn','Hãy nhập tên người nhận']:!/^(0|\+?84)\d{9,10}$/.test(ph)?['fp','Số điện thoại chưa đúng, ví dụ 0900 000 000']:v('fa').length<8?['fa','Hãy nhập địa chỉ đầy đủ']:!$('fc').checked?['fc','Hãy kiểm tra lại chữ, số, ảnh rồi đánh dấu xác nhận']:cart.some(c=>badOf(c.d).length)?['fn','Có món chưa in được, hãy sửa trong giỏ']:null;
+ $('ferr').textContent=er?er[1]:'';if(er){$(er[0]).focus();return}
+ const id='IN'+String(orders.length+1).padStart(3,'0'),t=sum(cart);$('msg').textContent=`Đơn ${id}\n${v('fn')}, ${ph}\n${v('fa')}\n\n`+cart.map(c=>`${c.q} × ${line(c)}\n   Chữ: "${c.d.text}"${c.d.sub?' / "'+c.d.sub+'"':''}\n   Mẫu ${T[c.d.tpl][0]}, chữ ${FT[c.d.font][2].toLowerCase()}${c.d.img?', có ảnh riêng':''}`).join('\n')+(v('fg')?`\n\nGhi chú: ${v('fg')}`:'')+`\n\nTiền hàng: ${vnd(t.t)}\nPhí giao và cách trả tiền: xưởng xác nhận sau`;
+ orders.push({id,who:`${v('fn')}, ${ph}`,note:v('fg'),items:cart});cart=[];edit=-1;e.target.reset();shop();$('form').hidden=true;$('done').hidden=false};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('msg').textContent);$('copy').textContent='Đã chép'}catch{$('copy').textContent='Hãy bôi đen để chép'}setTimeout(()=>$('copy').textContent='Chép nội dung đơn',1800)};
 // ---- xưởng in
 const smp=(o,p,v,q)=>({q,d:{...sw({...D,img:null,clear:false},p,v),mat:0,...o}});
 orders.push({id:'Đơn mẫu',items:[smp({text:'Mít',tpl:0,pal:0},'op',0,2),smp({text:'Bún',sub:'0900 000 000',tpl:1,pal:1},'the',0,4),smp({text:'Gạo',sub:'0900 000 000',tpl:2,pal:4},'the',1,3),smp({text:'Cà phê Mây',sub:'Từ 2019',tpl:9,pal:3,font:2},'lot',0,2),smp({text:'Na',sub:'0900 000 000',tpl:6,pal:5},'moc',0,2)]});
-const jobs=()=>orders.flatMap((o,i)=>o.items.map((c,j)=>({...c,id:o.id,i,j})));
-function shopfloor(){for(const k of['w','h','z','min'])if(document.activeElement!=$('s-'+k))$('s-'+k).value=S[k];$('s-white').checked=S.white;$('s-rot').checked=S.rot;
+const jobs=()=>orders.flatMap((o,i)=>o.items.map((c,j)=>({...c,id:o.id,who:o.who,note:o.note,i,j})));
+function shopfloor(){persist();for(const k of['w','h','z','min','bleed'])if(document.activeElement!=$('s-'+k))$('s-'+k).value=S[k];$('s-white').checked=S.white;$('s-rot').checked=S.rot;
  if(!$('prices').children.length){$('prices').innerHTML=Object.keys(P).map(k=>`<label>${P[k].n}<input type="number" step="1000" id="g-${k}" value="${S.price[k]}"></label>`).join('');for(const k in P)$('g-'+k).oninput=e=>{S.price[k]=Math.max(0,+e.target.value||0);shop()}}
- const J=jobs(),L=[],G=4;J.forEach(j=>{if(fits(j.d))return;const v=vr(j.d);for(let n=0;n<j.q;n++)for(let b=0;b<(v.back?2:1);b++)L.push({d:j.d,b,w:v.w,h:v.h,r:v.w+2*G>S.w||(v.w>v.h&&v.h+2*G<=S.w&&v.w>S.w/2&&v.w+2*G<=S.h)})});
- L.forEach(a=>{if(a.r)[a.pw,a.ph]=[a.h,a.w];else[a.pw,a.ph]=[a.w,a.h]});L.sort((a,b)=>b.ph-a.ph);const beds=[];for(const a of L){const key=a.pw+'x'+a.ph;for(let i=0;;i++){const b=beds[i]??={it:[],xs:new Set([G]),ys:new Set([G]),no:new Set()};if(b.no.has(key))continue;let hit=null;
+ const J=jobs(),L=[],G=4;J.forEach(j=>{if(fits(j.d))return;const v=vr(j.d);for(let n=0;n<j.q;n++)for(let b=0;b<(v.back?2:1);b++)L.push({d:j.d,b,k:v.z+'|'+b,z:v.z,w:v.w,h:v.h,r:v.w+2*G>S.w||(v.w>v.h&&v.h+2*G<=S.w&&v.w>S.w/2&&v.w+2*G<=S.h)})});
+ L.forEach(a=>{if(a.r)[a.pw,a.ph]=[a.h,a.w];else[a.pw,a.ph]=[a.w,a.h]});L.sort((a,b)=>b.z-a.z||a.b-b.b||b.ph-a.ph);const beds=[];for(const a of L){const key=a.pw+'x'+a.ph;for(let i=0;;i++){const b=beds[i]??={k:a.k,it:[],xs:new Set([G]),ys:new Set([G]),no:new Set()};if(b.k!=a.k||b.no.has(key))continue;let hit=null;
   for(const y of[...b.ys].sort((p,q)=>p-q)){for(const x of[...b.xs].sort((p,q)=>p-q))if(x+a.pw<=S.w&&y+a.ph<=S.h&&!b.it.some(o=>x<o.x+o.pw+G&&o.x<x+a.pw+G&&y<o.y+o.ph+G&&o.y<y+a.ph+G)){hit=[x,y];break}if(hit)break}
-  if(!hit&&!b.it.length)hit=[0,0];if(hit){[a.x,a.y]=hit;a.B=i;b.it.push(a);b.xs.add(a.x+a.pw+G);b.ys.add(a.y+a.ph+G);break}b.no.add(key)}}const B=beds.length-1;
+  if(!hit&&!b.it.length)hit=[0,0];if(hit){[a.x,a.y]=hit;a.B=i;b.it.push(a);b.xs.add(a.x+a.pw+G);b.ys.add(a.y+a.ph+G);break}b.no.add(key)}}curBed=Math.max(0,Math.min(curBed,beds.length-1));$('bedSel').innerHTML=beds.map((b,i)=>`<option value="${i}"${i==curBed?' selected':''}>Lượt ${i+1}: phôi dày ${b.it[0].z} mm, ${b.it[0].b?'mặt sau':'mặt trước'}, ${b.it.length} món</option>`).join('');
  const k=Math.min(3,1400/Math.max(S.w,S.h)),cv=$('bed'),c=cv.getContext('2d');cv.width=S.w*k;cv.height=S.h*k;c.strokeStyle='#ddd8e2';for(let i=0;i<S.w;i+=50){c.beginPath();c.moveTo(i*k,0);c.lineTo(i*k,cv.height);c.stroke()}for(let i=0;i<S.h;i+=50){c.beginPath();c.moveTo(0,i*k);c.lineTo(cv.width,i*k);c.stroke()}
- const t=document.createElement('canvas');for(const a of L)if(!a.B){render(t,a.d,k,a.b);c.save();c.translate(a.x*k,a.y*k);if(a.r){c.translate(a.ph&&a.pw*k,0);c.rotate(Math.PI/2)}c.drawImage(t,0,0,a.w*k,a.h*k);c.restore()}
- $('bedN').textContent=L.length?`Xếp ${L.filter(a=>!a.B).length}/${L.length} mặt in vào lượt đầu, cần ${B+1} lượt. Ô lưới 50 mm. Món 2 mặt tính 2 mặt in. Các món dày khác nhau phải tách lượt khi in thật.`:'Chưa có món nào in được trên máy này.';
- $('jobs').innerHTML=J.map(j=>`<div class="item"><canvas></canvas><div><b>${esc(j.id)}: ${esc(j.d.text||'Không chữ')}</b><br>${j.q} × ${esc(line(j))}${fits(j.d)?`<br><span style="color:var(--bad)">${esc(fits(j.d))}</span>`:''}</div><div class="row" style="justify-content:end;max-width:190px">${dl?`<button data-file="${j.i},${j.j},mau">File màu</button>${vr(j.d).back?`<button data-file="${j.i},${j.j},sau">Mặt sau</button>`:''}<button data-file="${j.i},${j.j},trang">Lớp trắng</button>`:''}</div></div>`).join('');[...$('jobs').querySelectorAll('canvas')].forEach((c,i)=>render(c,J[i].d,170/vr(J[i].d).h))}
-for(const k of['w','h','z','min'])$('s-'+k).oninput=e=>{const n=+e.target.value;if(n>0){S[k]=n;sig='';shopfloor()}};$('s-white').onchange=e=>{S.white=e.target.checked;shopfloor()};$('s-rot').onchange=e=>{S.rot=e.target.checked;shopfloor()};
-function printCanvas(d,kind){const s=shape(d),k=300/25.4,cv=document.createElement('canvas');cv.width=Math.round(s.W*k);cv.height=Math.round(s.H*k);const c=cv.getContext('2d');c.scale(k,k);c.save();c.clip(s.q);art(c,d,kind=='sau');c.restore();c.globalCompositeOperation='destination-out';s.h.forEach(h=>c.fill(h));if(kind=='trang'){c.globalCompositeOperation='source-in';c.fillStyle='#000';c.fillRect(0,0,s.W,s.H)}return cv}
+ const t=document.createElement('canvas');for(const a of L)if(a.B==curBed){render(t,a.d,k,a.b);c.save();c.translate(a.x*k,a.y*k);if(a.r){c.translate(a.ph&&a.pw*k,0);c.rotate(Math.PI/2)}c.drawImage(t,0,0,a.w*k,a.h*k);c.restore()}
+ $('bedN').textContent=L.length?`Tổng ${L.length} mặt in, chia ${beds.length} lượt theo độ dày và mặt in. Ô lưới 50 mm.`:'Chưa có món nào in được trên máy này.';
+ $('jobs').innerHTML=J.map(j=>`<div class="item"><canvas></canvas><div><b>${esc(j.id)}: ${esc(j.d.text||'Không chữ')}</b>${j.who?`<br>${esc(j.who)}`:''}<br>${j.q} × ${esc(line(j))}${j.note?`<br>Ghi chú: ${esc(j.note)}`:''}${fits(j.d)?`<br><span style="color:var(--bad)">${esc(fits(j.d))}</span>`:''}</div><div class="row" style="justify-content:end;max-width:270px">${dl?`<button data-file="${j.i},${j.j},mau">File màu</button>${vr(j.d).back?`<button data-file="${j.i},${j.j},sau">Mặt sau</button>`:''}<button data-file="${j.i},${j.j},trang">Lớp trắng</button>${vr(j.d).back?`<button data-file="${j.i},${j.j},trangsau">Trắng mặt sau</button>`:''}`:''}</div></div>`).join('');[...$('jobs').querySelectorAll('canvas')].forEach((c,i)=>render(c,J[i].d,170/vr(J[i].d).h))}
+for(const k of['w','h','z','min','bleed'])$('s-'+k).oninput=e=>{const n=k=='bleed'?Math.min(3,+e.target.value):+e.target.value;if(n>0||(k=='bleed'&&n===0)){S[k]=n;sig='';shopfloor()}};$('s-white').onchange=e=>{S.white=e.target.checked;shopfloor()};$('s-rot').onchange=e=>{S.rot=e.target.checked;shopfloor()};
+function printCanvas(d,kind){const s=shape(d),b=S.bleed,k=300/25.4,white=kind.startsWith('trang'),mk=()=>{const cv=document.createElement('canvas');cv.width=Math.round((s.W+2*b)*k);cv.height=Math.round((s.H+2*b)*k);const c=cv.getContext('2d');c.scale(k,k);c.translate(b,b);return[cv,c]};
+ const[cv,c]=mk(),[mv,m]=mk();art(c,d,kind.endsWith('sau'));m.fill(s.q);if(b&&!white){m.lineWidth=2*b;m.lineJoin='round';m.stroke(s.q)}m.globalCompositeOperation='destination-out';s.h.forEach(h=>m.fill(h));if(b&&!white){m.globalCompositeOperation='source-over';m.lineWidth=2*Math.min(b,.5);s.h.forEach(h=>m.stroke(h))}
+ c.setTransform(1,0,0,1,0,0);c.globalCompositeOperation='destination-in';c.drawImage(mv,0,0);if(white){c.globalCompositeOperation='source-in';c.fillStyle='#000';c.fillRect(0,0,cv.width,cv.height)}return cv}
 async function png300(cv){const b=new Uint8Array(await(await new Promise(r=>cv.toBlob(r,'image/png'))).arrayBuffer()),h=new Uint8Array(21),w=new DataView(h.buffer);w.setUint32(0,9);h.set([112,72,89,115],4);w.setUint32(8,11811);w.setUint32(12,11811);h[16]=1;let c=~0;for(let i=4;i<17;i++){c^=h[i];for(let j=0;j<8;j++)c=c>>>1^(c&1?0xEDB88320:0)}w.setUint32(17,~c>>>0);return new Blob([b.slice(0,33),h,b.slice(33)],{type:'image/png'})}
 async function save(i,j,kind){const o=orders[i],d=o.items[j].d;try{const data=await png300(printCanvas(d,kind));await dl.save({filename:`don-${+i+1}-mon-${+j+1}-${kind}.png`,data})}catch(e){$('dlN').textContent='Chưa tải được file. Hãy bấm lại và đồng ý khi được hỏi.'}}
 function route(){const h=location.hash.slice(1),i=h=='gio-hang'?1:h=='xuong-in'?2:0;['v1','v2','v3'].forEach((v,n)=>$(v).classList.toggle('on',n==i));document.querySelectorAll('nav a').forEach((a,n)=>n==i?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));scrollTo(0,0);if(i==0){sig='';draw()}if(i==1)shop();if(i==2)shopfloor()}
-const clean=d=>({...d,img:null}),pack=c=>c.map(x=>({q:x.q,d:clean(x.d)}));
-function start(s){if(s?.D){D={...D,...s.D};S=s.S;cart=s.cart;orders=s.orders;for(const i of['fn','fp','fa'])$(i).value=s.f?.[i]||''}addEventListener('hashchange',route);route();shop();Promise.all(FT.map(f=>document.fonts.load(`${f[1]} 20px "${f[0]}"`,'aăMít Bún Gạo Cà phê Mây Từ'))).then(()=>{sig='';route()}).catch(()=>{});new ResizeObserver(()=>paint()).observe($('scene'));
+const idb=(mode,fn)=>new Promise((y,n)=>{const o=indexedDB.open('in-theo-y',1);o.onupgradeneeded=()=>o.result.createObjectStore('kv');o.onerror=()=>n(o.error);o.onsuccess=()=>{const t=o.result.transaction('kv',mode),q=fn(t.objectStore('kv'));t.oncomplete=()=>{y(q.result);o.result.close()};t.onerror=t.onabort=()=>{n(t.error);o.result.close()}}});
+let ready=false,pT;const pd=d=>({...d,img:d.img?d.img.src:null}),pi=c=>c.map(x=>({...x,d:pd(x.d)})),FI=['fn','fp','fa','fg'];
+function flush(){clearTimeout(pT);if(!ready)return;idb('readwrite',o=>o.put({v:1,D:pd(D),S,edit,cart:pi(cart),orders:orders.map(o=>({...o,items:pi(o.items)})),f:FI.map(i=>$(i).value)},'s')).catch(()=>{})}
+function persist(){if(!ready)return;clearTimeout(pT);pT=setTimeout(flush,250)}
+addEventListener('pagehide',flush);document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});$('form').addEventListener('input',persist);
+$('wipe').onclick=async()=>{const b=$('wipe');if(!b.dataset.ok){b.dataset.ok=1;b.textContent='Bấm lần nữa để xóa hết giỏ, đơn và cài đặt';return}ready=false;clearTimeout(pT);try{await idb('readwrite',o=>o.delete('s'))}catch{}location.reload()};
+$('bedSel').onchange=e=>{curBed=+e.target.value;shopfloor()};
+async function start(){try{const s=await Promise.race([idb('readonly',o=>o.get('s')),new Promise(y=>setTimeout(y,2500))]);if(s?.v==1){const m=new Map(),un=async d=>{let img=null;if(d.img){if(!m.has(d.img))m.set(d.img,pic(d.img));img=await m.get(d.img)}return{...d,img}},ui=c=>Promise.all(c.map(async x=>({...x,d:await un(x.d)})));const d=await un(s.D),c=await ui(s.cart),o=await Promise.all(s.orders.map(async o=>({...o,items:await ui(o.items)})));D={...D,...d};S={...S,...s.S,price:{...S.price,...s.S.price}};cart=c;orders=o;edit=s.edit??-1;if(cart[edit])$('qty').value=cart[edit].q;FI.forEach((i,n)=>$(i).value=s.f[n]||'')}}catch{}ready=true;
+ addEventListener('hashchange',route);route();shop();Promise.all(FT.map(f=>document.fonts.load(`${f[1]} 20px "${f[0]}"`,'aăMít Bún Gạo Cà phê Mây Từ'))).then(()=>{sig='';route()}).catch(()=>{});new ResizeObserver(()=>paint()).observe($('scene'));
  if(!self.claude)dl={save:async({filename,data})=>{const a=document.createElement('a');a.href=URL.createObjectURL(data);a.download=filename;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),9000)}};
  self.claude?.use?.('downloads').then(x=>{dl=x;if(x&&$('v3').classList.contains('on'))shopfloor()})}
-const hot=self.claude?.hot;hot?.snapshot(()=>({D:clean(D),S,cart:pack(cart),orders:orders.map(o=>({id:o.id,items:pack(o.items)})),f:Object.fromEntries(['fn','fp','fa'].map(i=>[i,$(i).value]))}));
-hot?.ready?hot.ready(start):start(hot?.data??{});
+start();
 }
 </script></body></html>
